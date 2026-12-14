@@ -1,0 +1,15 @@
+# AC2 平均折扣率超过 12% 时趋势图对应点标红
+# command: npm run test:e2e   (node scripts/verify.mjs)
+# node: v22.22.2
+# artifact: dist/index.html (single-file build of the React prototype)
+# executed-at: 2026-12-14T02:01:25.850Z
+
+PASS 趋势图 12 个月数据点 | points = 12
+PASS 超 12% 的数据点数量与数据一致 | expected = 5, red = 5
+PASS 超阈值数据点为红色 | fill = rgb(227, 77, 89)
+PASS 未超阈值数据点保持常规描边 | stroke = rgb(0, 82, 217)
+PASS 标红月份可枚举 | 2027-03、2027-04、2027-06、2027-09、2027-10
+PASS 阈值参考线渲染 | threshold line = 1
+PASS 图注写明高于阈值月份 | 统计区间 2026-12 至 2027-11；高于 12% 的月份共 5 个（2027-03、2027-04、2027-06、2027-09、2027-10），对应数据点以红色标注。
+
+summary: 7 checks, 0 failed

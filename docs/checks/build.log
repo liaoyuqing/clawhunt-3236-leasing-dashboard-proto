@@ -1,0 +1,20 @@
+# check: TypeScript typecheck + Vite single-file build
+# command: npm run build
+# node: v22.22.2
+# executed-at: 2026-12-14T10:01:06+08:00
+
+
+> clawhunt-3236-leasing-dashboard-proto@1.0.0 build
+> tsc --noEmit -p tsconfig.json && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 3905 modules transformed.
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-CED9kIuw.js
+[plugin vite:singlefile] Inlining: style-DAqSZH8d.css
+computing gzip size...
+dist/index.html  958.66 kB │ gzip: 247.40 kB
+✓ built in 45.31s

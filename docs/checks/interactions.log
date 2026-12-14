@@ -1,0 +1,11 @@
+# 交互说明对应自测：热力图浮层、到期下钻、排行排序
+# command: npm run test:e2e   (node scripts/verify.mjs)
+# node: v22.22.2
+# artifact: dist/index.html (single-file build of the React prototype)
+# executed-at: 2026-12-14T02:01:25.851Z
+
+PASS 点击热力图格子弹出房源浮层 | F3 分区C · 房源列表 | 出租率 64.0% 已租 / 总面积 768 / 1200 ㎡ 房源数 4 间 房间号 面积（㎡） 状态 空置天数 F3-C-101 422 在租 
+PASS 排行切换排序维度后首行变化 | 1 北辰 S-01 2280 1024.8 8.6% -> 1 星野 S-09 1110 528.4 13.1% 超阈值
+PASS 升序/降序切换生效 | 1 星野 S-09 1110 528.4 13.1% 超阈值 -> 1 北辰 S-01 2280 1024.8 8.6%
+
+summary: 3 checks, 0 failed

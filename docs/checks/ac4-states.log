@@ -1,0 +1,16 @@
+# AC4 未录入灰格 / 无签约空态 / 报错 三种状态画板（含加载态）
+# command: npm run test:e2e   (node scripts/verify.mjs)
+# node: v22.22.2
+# artifact: dist/index.html (single-file build of the React prototype)
+# executed-at: 2026-12-14T02:01:25.851Z
+
+PASS 灰格画板出现未录入提示 | F5 整层尚未录入房源：热力图以灰格呈现并标注「未录入」，该层不计入出租率均值。
+PASS F5 整层 4 个分区为灰格（含默认 2 格，共 6 格） | gray cells = 6
+PASS 灰格标注「未录入」 | 未录入 无房源记录
+PASS 灰格为灰色填充 | background = rgb(236, 239, 242)
+PASS 空态画板出现「暂无签约数据」 | 暂无数据 暂无签约数据 当前统计区间内没有已签约记录 漏斗、到期分布、折扣趋势与业务员排行暂不展示；同步合同数据或调整统计区间后自动恢复。 重新同步数据 返回样
+PASS 报错画板含错误码与重试入口 | 招商与出租数据加载失败 指标聚合服务返回错误码 LB-5031（上游超时），当前页面未渲染任何估算值。 检查指标聚合服务、Redis 缓存与数据库连接 确认统计
+PASS 报错态重试后恢复主画板 | heatmap restored
+PASS 加载画板带 aria-busy 与骨架 | aria-busy = true
+
+summary: 8 checks, 0 failed

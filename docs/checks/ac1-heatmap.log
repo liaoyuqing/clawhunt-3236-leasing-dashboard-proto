@@ -1,0 +1,17 @@
+# AC1 热力图图例 5 档齐全，每档至少 1 个格子
+# command: npm run test:e2e   (node scripts/verify.mjs)
+# node: v22.22.2
+# artifact: dist/index.html (single-file build of the React prototype)
+# executed-at: 2026-12-14T02:01:25.849Z
+
+PASS 图例 5 档齐全 | legend items = 5
+PASS 五档区间文案与需求一致 | 低于 60% 4 格 / 60%-75% 6 格 / 75%-85% 4 格 / 85%-95% 5 格 / 高于 95% 3 格
+PASS 档位 1 至少 1 个格子 | cells = 4
+PASS 档位 2 至少 1 个格子 | cells = 6
+PASS 档位 3 至少 1 个格子 | cells = 4
+PASS 档位 4 至少 1 个格子 | cells = 5
+PASS 档位 5 至少 1 个格子 | cells = 3
+PASS 格子总数 = 24（6 层 x 4 分区） | cells = 24, unrecorded = 2
+PASS 样例数据覆盖全部 5 档且合计一致 | tier sum = 22
+
+summary: 9 checks, 0 failed

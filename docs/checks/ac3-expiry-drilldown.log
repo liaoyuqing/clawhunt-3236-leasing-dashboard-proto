@@ -1,0 +1,15 @@
+# AC3 点击到期柱子打开企业清单，续约意向 4 档
+# command: npm run test:e2e   (node scripts/verify.mjs)
+# node: v22.22.2
+# artifact: dist/index.html (single-file build of the React prototype)
+# executed-at: 2026-12-14T02:01:25.851Z
+
+PASS 到期柱状图 12 根 | bars = 12
+PASS 点击柱子打开到期企业清单 | rows = 4, bar enterprises = 4
+PASS 清单企业数与柱子一致 | rows = 4
+PASS 续约意向 4 档齐全 | chips = 4
+PASS 四档文案为 高/中/低/未知 | 续约意向 高 1 家 / 续约意向 中 1 家 / 续约意向 低 1 家 / 续约意向 未知 1 家
+PASS 清单含企业名称、面积、到期日、续约意向列 | columns ok
+PASS 清单内出现全部 4 档意向标签 | intent tags ok
+
+summary: 7 checks, 0 failed

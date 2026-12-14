@@ -1,0 +1,19 @@
+# check: Vitest unit tests (tiers, threshold, expiry, ranking)
+# command: npm run test:unit
+# node: v22.22.2
+# executed-at: 2026-12-14T10:00:01+08:00
+
+
+> clawhunt-3236-leasing-dashboard-proto@1.0.0 test:unit
+> vitest run
+
+
+ RUN  v2.1.9 .
+
+ ✓ tests/unit/metrics.test.ts (15 tests) 34ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  09:59:48
+   Duration  8.64s (transform 276ms, setup 0ms, collect 298ms, tests 34ms, environment 0ms, prepare 266ms)
+

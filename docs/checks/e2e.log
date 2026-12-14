@@ -1,0 +1,46 @@
+# check: Playwright end-to-end checks and screenshots
+# command: npm run test:e2e
+# node: v22.22.2
+# executed-at: 2026-12-14T10:01:28+08:00
+
+
+> clawhunt-3236-leasing-dashboard-proto@1.0.0 test:e2e
+> node scripts/verify.mjs
+
+browser: msedge 158.0.4370.61
+[ac1] PASS 图例 5 档齐全 | legend items = 5
+[ac1] PASS 五档区间文案与需求一致 | 低于 60% 4 格 / 60%-75% 6 格 / 75%-85% 4 格 / 85%-95% 5 格 / 高于 95% 3 格
+[ac1] PASS 档位 1 至少 1 个格子 | cells = 4
+[ac1] PASS 档位 2 至少 1 个格子 | cells = 6
+[ac1] PASS 档位 3 至少 1 个格子 | cells = 4
+[ac1] PASS 档位 4 至少 1 个格子 | cells = 5
+[ac1] PASS 档位 5 至少 1 个格子 | cells = 3
+[ac1] PASS 格子总数 = 24（6 层 x 4 分区） | cells = 24, unrecorded = 2
+[ac1] PASS 样例数据覆盖全部 5 档且合计一致 | tier sum = 22
+[ac2] PASS 趋势图 12 个月数据点 | points = 12
+[ac2] PASS 超 12% 的数据点数量与数据一致 | expected = 5, red = 5
+[ac2] PASS 超阈值数据点为红色 | fill = rgb(227, 77, 89)
+[ac2] PASS 未超阈值数据点保持常规描边 | stroke = rgb(0, 82, 217)
+[ac2] PASS 标红月份可枚举 | 2027-03、2027-04、2027-06、2027-09、2027-10
+[ac2] PASS 阈值参考线渲染 | threshold line = 1
+[ac2] PASS 图注写明高于阈值月份 | 统计区间 2026-12 至 2027-11；高于 12% 的月份共 5 个（2027-03、2027-04、2027-06、2027-09、2027-10），对应数据点以红色标注。
+[ac3] PASS 到期柱状图 12 根 | bars = 12
+[ac3] PASS 点击柱子打开到期企业清单 | rows = 4, bar enterprises = 4
+[ac3] PASS 清单企业数与柱子一致 | rows = 4
+[ac3] PASS 续约意向 4 档齐全 | chips = 4
+[ac3] PASS 四档文案为 高/中/低/未知 | 续约意向 高 1 家 / 续约意向 中 1 家 / 续约意向 低 1 家 / 续约意向 未知 1 家
+[ac3] PASS 清单含企业名称、面积、到期日、续约意向列 | columns ok
+[ac3] PASS 清单内出现全部 4 档意向标签 | intent tags ok
+[ac4] PASS 灰格画板出现未录入提示 | F5 整层尚未录入房源：热力图以灰格呈现并标注「未录入」，该层不计入出租率均值。
+[ac4] PASS F5 整层 4 个分区为灰格（含默认 2 格，共 6 格） | gray cells = 6
+[ac4] PASS 灰格标注「未录入」 | 未录入 无房源记录
+[ac4] PASS 灰格为灰色填充 | background = rgb(236, 239, 242)
+[ac4] PASS 空态画板出现「暂无签约数据」 | 暂无数据 暂无签约数据 当前统计区间内没有已签约记录 漏斗、到期分布、折扣趋势与业务员排行暂不展示；同步合同数据或调整统计区间后自动恢复。 重新同步数据 返回样
+[ac4] PASS 报错画板含错误码与重试入口 | 招商与出租数据加载失败 指标聚合服务返回错误码 LB-5031（上游超时），当前页面未渲染任何估算值。 检查指标聚合服务、Redis 缓存与数据库连接 确认统计
+[ac4] PASS 报错态重试后恢复主画板 | heatmap restored
+[ac4] PASS 加载画板带 aria-busy 与骨架 | aria-busy = true
+[extra] PASS 点击热力图格子弹出房源浮层 | F3 分区C · 房源列表 | 出租率 64.0% 已租 / 总面积 768 / 1200 ㎡ 房源数 4 间 房间号 面积（㎡） 状态 空置天数 F3-C-101 422 在租 
+[extra] PASS 排行切换排序维度后首行变化 | 1 北辰 S-01 2280 1024.8 8.6% -> 1 星野 S-09 1110 528.4 13.1% 超阈值
+[extra] PASS 升序/降序切换生效 | 1 星野 S-09 1110 528.4 13.1% 超阈值 -> 1 北辰 S-01 2280 1024.8 8.6%
+
+34/34 checks passed
