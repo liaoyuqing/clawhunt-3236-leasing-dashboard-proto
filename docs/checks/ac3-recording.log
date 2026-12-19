@@ -1,0 +1,32 @@
+# AC3 点击到期柱子打开到期企业清单 · 真实浏览器操作录屏
+# record: node scripts/record-ac3.mjs
+# executed-at: 2026-12-19T06:41:18.913Z
+# browser: msedge (headed) 158.0.4370.61 (playwright-core, recordVideo native webm)
+# artifact: docs/recordings/3236-ac3-expiry-drilldown.webm
+# viewport: 1280x820 (deviceScaleFactor 1)
+
+AC3 | 到期柱状图柱数 | expected: 12 | actual: 12 | evidence: docs/screens/02c-expiry-bars.png | PASS
+AC3 | 2027-03 柱面面积与柱上企业数 | expected: 1670 ㎡ / 4 家 | actual: 1670 ㎡ / 4 家 | evidence: data-area / data-enterprises | PASS
+AC3 | 鼠标悬停柱子出现高亮 | expected: rgb(61, 127, 214) | actual: rgb(61, 127, 214) | evidence: styles.css .bar-group:hover .bar-rect | PASS
+AC3 | 点击柱子弹出生效企业清单 | expected: 标题含 2027-03 到期企业清单 | actual: 2027-03 到期企业清单 | evidence: docs/recordings/3236-ac3-expiry-drilldown.webm | PASS
+AC3 | 清单行数 = 柱上企业数 | expected: 4 | actual: 4 | evidence: docs/recordings/3236-ac3-expiry-drilldown.webm | PASS
+AC3 | 清单企业名称与 v1 数据一致 | expected: 灵犀软件、远川教育、石涧环保、微澜金融 | actual: 灵犀软件、远川教育、石涧环保、微澜金融 | evidence: docs/recordings/3236-ac3-expiry-drilldown.webm | PASS
+AC3 | 清单面积合计 = 柱面面积 | expected: 1670 ㎡ | actual: 1670 ㎡ | evidence: docs/recordings/3236-ac3-expiry-drilldown.webm | PASS
+AC3 | 续约意向 4 档 chip 齐全 | expected: 4 档：高/中/低/未知 | actual: 4 档：续约意向 高 1 家 / 续约意向 中 1 家 / 续约意向 低 1 家 / 续约意向 未知 1 家 | evidence: docs/recordings/3236-ac3-expiry-drilldown.webm | PASS
+AC3 | 清单表格内出现全部 4 档意向标签 | expected: 高/中/低/未知 | actual: 高、中、低、未知 | evidence: docs/recordings/3236-ac3-expiry-drilldown.webm | PASS
+AC3 | 录制过程无页面脚本错误 | expected: 0 | actual: 0 | evidence: docs/checks/ac3-recording.log | PASS
+AC3 | 录屏时长（秒） | expected: 8-25 | actual: 13.2 | evidence: 3236-ac3-expiry-drilldown.webm | PASS
+AC3 | 录屏分辨率 | expected: 1280x820 | actual: 1280x820 | evidence: 3236-ac3-expiry-drilldown.webm | PASS
+AC3 | 录屏帧数（> 200） | expected: > 200 | actual: 330 | evidence: 3236-ac3-expiry-drilldown.webm | PASS
+AC3 | 录屏文件字节数（> 100 KB） | expected: > 102400 | actual: 2630101 | evidence: 3236-ac3-expiry-drilldown.webm | PASS
+
+ffprobe | codec | webm/vp8 or vp9 | vp9 | 3236-ac3-expiry-drilldown.webm
+ffprobe | duration | 8-25 s | 13.2 s | 3236-ac3-expiry-drilldown.webm
+ffprobe | resolution | 1280x820 | 1280x820 | 3236-ac3-expiry-drilldown.webm
+ffprobe | frames | > 200 | 330 | 3236-ac3-expiry-drilldown.webm
+ffprobe | avg_frame_rate | - | 25 fps (format.duration) | 3236-ac3-expiry-drilldown.webm
+ffprobe | size_bytes | > 102400 | 2630101 | 3236-ac3-expiry-drilldown.webm
+
+review-frames | docs/screens/14-ac3-video-1-before-click.png @ 3.96s ; docs/screens/14-ac3-video-2-dialog-open.png @ 7.92s ; docs/screens/14-ac3-video-3-intent-chips.png @ 9.5s
+
+RESULT PASS

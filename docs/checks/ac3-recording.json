@@ -1,0 +1,152 @@
+{
+  "ac": "AC3",
+  "title": "点击到期柱子打开到期企业清单，续约意向含 4 档（录屏）",
+  "command": "node scripts/record-ac3.mjs",
+  "executedAt": "2026-12-19T06:41:18.913Z",
+  "clickAt": "2026-12-19T06:41:25.051Z",
+  "browser": "msedge (headed)",
+  "browserVersion": "158.0.4370.61",
+  "viewport": {
+    "width": 1280,
+    "height": 820
+  },
+  "recording": {
+    "file": "docs/recordings/3236-ac3-expiry-drilldown.webm",
+    "bytes": 2630101,
+    "codec": "vp9",
+    "width": 1280,
+    "height": 820,
+    "frames": 330,
+    "fps": 25,
+    "durationSeconds": 13.2,
+    "durationSource": "format.duration"
+  },
+  "steps": [
+    "wait main board",
+    "wheel scroll to expiry panel",
+    "move mouse onto 2027-03 bar",
+    "real mouse down/up click",
+    "dialog opens",
+    "hold dialog with 4 intent chips",
+    "move mouse over first row"
+  ],
+  "assertions": [
+    {
+      "item": "到期柱状图柱数",
+      "expected": "12",
+      "actual": "12",
+      "evidence": "docs/screens/02c-expiry-bars.png",
+      "pass": true
+    },
+    {
+      "item": "2027-03 柱面面积与柱上企业数",
+      "expected": "1670 ㎡ / 4 家",
+      "actual": "1670 ㎡ / 4 家",
+      "evidence": "data-area / data-enterprises",
+      "pass": true
+    },
+    {
+      "item": "鼠标悬停柱子出现高亮",
+      "expected": "rgb(61, 127, 214)",
+      "actual": "rgb(61, 127, 214)",
+      "evidence": "styles.css .bar-group:hover .bar-rect",
+      "pass": true
+    },
+    {
+      "item": "点击柱子弹出生效企业清单",
+      "expected": "标题含 2027-03 到期企业清单",
+      "actual": "2027-03 到期企业清单",
+      "evidence": "docs/recordings/3236-ac3-expiry-drilldown.webm",
+      "pass": true
+    },
+    {
+      "item": "清单行数 = 柱上企业数",
+      "expected": "4",
+      "actual": "4",
+      "evidence": "docs/recordings/3236-ac3-expiry-drilldown.webm",
+      "pass": true
+    },
+    {
+      "item": "清单企业名称与 v1 数据一致",
+      "expected": "灵犀软件、远川教育、石涧环保、微澜金融",
+      "actual": "灵犀软件、远川教育、石涧环保、微澜金融",
+      "evidence": "docs/recordings/3236-ac3-expiry-drilldown.webm",
+      "pass": true
+    },
+    {
+      "item": "清单面积合计 = 柱面面积",
+      "expected": "1670 ㎡",
+      "actual": "1670 ㎡",
+      "evidence": "docs/recordings/3236-ac3-expiry-drilldown.webm",
+      "pass": true
+    },
+    {
+      "item": "续约意向 4 档 chip 齐全",
+      "expected": "4 档：高/中/低/未知",
+      "actual": "4 档：续约意向 高 1 家 / 续约意向 中 1 家 / 续约意向 低 1 家 / 续约意向 未知 1 家",
+      "evidence": "docs/recordings/3236-ac3-expiry-drilldown.webm",
+      "pass": true
+    },
+    {
+      "item": "清单表格内出现全部 4 档意向标签",
+      "expected": "高/中/低/未知",
+      "actual": "高、中、低、未知",
+      "evidence": "docs/recordings/3236-ac3-expiry-drilldown.webm",
+      "pass": true
+    },
+    {
+      "item": "录制过程无页面脚本错误",
+      "expected": "0",
+      "actual": "0",
+      "evidence": "docs/checks/ac3-recording.log",
+      "pass": true
+    },
+    {
+      "item": "录屏时长（秒）",
+      "expected": "8-25",
+      "actual": "13.2",
+      "evidence": "3236-ac3-expiry-drilldown.webm",
+      "pass": true
+    },
+    {
+      "item": "录屏分辨率",
+      "expected": "1280x820",
+      "actual": "1280x820",
+      "evidence": "3236-ac3-expiry-drilldown.webm",
+      "pass": true
+    },
+    {
+      "item": "录屏帧数（> 200）",
+      "expected": "> 200",
+      "actual": "330",
+      "evidence": "3236-ac3-expiry-drilldown.webm",
+      "pass": true
+    },
+    {
+      "item": "录屏文件字节数（> 100 KB）",
+      "expected": "> 102400",
+      "actual": "2630101",
+      "evidence": "3236-ac3-expiry-drilldown.webm",
+      "pass": true
+    }
+  ],
+  "reviewFrames": [
+    {
+      "file": "docs/screens/14-ac3-video-1-before-click.png",
+      "atSeconds": 3.96
+    },
+    {
+      "file": "docs/screens/14-ac3-video-2-dialog-open.png",
+      "atSeconds": 7.92
+    },
+    {
+      "file": "docs/screens/14-ac3-video-3-intent-chips.png",
+      "atSeconds": 9.5
+    }
+  ],
+  "stills": [
+    "docs/screens/12-ac3-before-click.png",
+    "docs/screens/13-ac3-dialog.png"
+  ],
+  "result": "PASS"
+}

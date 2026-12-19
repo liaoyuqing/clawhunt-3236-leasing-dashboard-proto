@@ -43,6 +43,30 @@ npm test            # 单测 + 构建 + 端到端，一次跑全
 - `npm run test:e2e` 使用 `playwright-core` 驱动本机已安装的 Edge（找不到时依次回退 Chrome、本机缓存的 Chromium），**不下载浏览器、不启动服务器**，直接用 `file://` 打开构建产物。
 - 端到端检查把结果分别写入 `docs/checks/ac1-heatmap.log`、`ac2-discount-threshold.log`、`ac3-expiry-drilldown.log`、`ac4-states.log`、`interactions.log`，截图写入 `docs/screens/`。
 - 单测与构建日志：`docs/checks/unit-tests.log`、`docs/checks/build.log`、`docs/checks/e2e.log`。
+- 录屏复跑：`node scripts/record-ac3.mjs`（不包含在 `npm test` 内，因为它依赖本机 ffmpeg / ffprobe 且会打开有头浏览器）；它在 `docs/recordings/` 写出 webm，并刷新 `docs/checks/ac3-recording.log` / `.json` 与 `docs/screens/14-ac3-video-*.png` 抽帧。
+
+### AC3 真实操作录屏（返修 1 补交）
+
+| 项 | 实测值 |
+| --- | --- |
+| 文件 | `docs/recordings/3236-ac3-expiry-drilldown.webm`（VP9 / webm，浏览器可直接播放） |
+| 时长 | 13.2 秒 |
+| 分辨率 / 帧率 / 帧数 | 1280×820 / 25 fps / 330 帧 |
+| 字节数 | 2,630,101 字节（约 2.5 MB） |
+| 录制方式 | `node scripts/record-ac3.mjs`：playwright-core 启动**有头 Edge**打开构建后的 `dist/index.html`，用 Playwright `recordVideo` 原生录制浏览器画面；`page.mouse.move`（悬停）→ `page.mouse.down` / `mouse.up`（真实鼠标输入事件点击）触发下钻，不是截图拼成的动画。需本机已 `npm run build` 且 PATH 中有 `ffmpeg`、`ffprobe`。 |
+| 机器可读证据 | `docs/checks/ac3-recording.log`（14 项检查全部 PASS + ffprobe 实测 + `RESULT PASS`）、`docs/checks/ac3-recording.json`（同值 JSON） |
+| 抽帧核对 | `docs/screens/14-ac3-video-1-before-click.png`（3.96 秒：点击前主画板，2027-03 柱悬停高亮）、`14-ac3-video-2-dialog-open.png`（7.92 秒：浮层已出现）、`14-ac3-video-3-intent-chips.png`（9.50 秒：浮层保持、4 档可读）；另有静止截图 `12-ac3-before-click.png`、`13-ac3-dialog.png` |
+
+录屏画面时间轴（全部来自该 webm）：
+
+1. 开场为主画板（顶部 KPI 指标卡、出租率热力图），停留约 2 秒；
+2. 滚轮滚动到「租约到期分布」12 根柱子（柱上标面积、柱下标月份与企业数）；
+3. 鼠标移到第 4 根柱子 **2027-03**（柱高 1670 ㎡、4 家），柱子由 `rgb(118,169,234)` 变为悬停高亮 `rgb(61,127,214)`，停留约 1.2 秒；
+4. 真实鼠标按下并抬起完成点击，弹出浮层，标题「2027-03 到期企业清单」；
+5. 浮层内容保持约 5 秒：摘要「到期面积 1670 ㎡ / 企业数 4 家 / 续约意向档位 4 档」；4 个意向 chip「续约意向 高 1 家」「续约意向 中 1 家」「续约意向 低 1 家」「续约意向 未知 1 家」；清单 4 行：**灵犀软件 610 ㎡ 2027-03-08 高、远川教育 420 ㎡ 2027-03-15 中、石涧环保 380 ㎡ 2027-03-22 低、微澜金融 260 ㎡ 2027-03-28 未知**；
+6. 鼠标移到清单首行停留，随后 Esc 关闭浮层。
+
+原 `docs/checks/ac3-expiry-drilldown.log` 与 `docs/screens/04-expiry-drilldown.png` 原样保留为静态佐证；本次返修只补录屏与本段说明，未改业务逻辑，未改 AC1 / AC2 / AC4 证据。
 
 ## AC 对照
 
@@ -50,7 +74,7 @@ npm test            # 单测 + 构建 + 端到端，一次跑全
 | --- | --- | --- | --- |
 | 1. 热力图图例 5 档齐全，每档至少 1 个格子 | `src/components/Heatmap.tsx` 固定渲染 5 档图例并统计每档格子数；样例 22 个在册格子覆盖 5 档（4 / 6 / 4 / 5 / 3 格），另有 2 个灰格 | `npm run test:unit`（AC1 组）+ `npm run test:e2e` | `docs/checks/ac1-heatmap.log`、`docs/screens/01-main-dashboard.png`、`02-heatmap-legend.png` |
 | 2. 平均折扣率超过 12% 时趋势图对应点标红 | `src/components/DiscountTrend.tsx`：`value > 12` 的圆点加 `.is-over`，填充红 `rgb(227,77,89)`，并带红色阈值参考线与图注 | `npm run test:e2e` | `docs/checks/ac2-discount-threshold.log`、`docs/screens/03-discount-trend.png`（5 个红点：2027-03、04、06、09、10） |
-| 3. 点击到期柱子打开到期企业清单，续约意向 4 档 | `src/components/ExpiryChart.tsx` 每根柱子可点击 → `ExpiryDialog` 展示企业名称、面积、到期日、续约意向；面板顶部固定展示高 / 中 / 低 / 未知 4 档计数 | `npm run test:e2e` | `docs/checks/ac3-expiry-drilldown.log`、`docs/screens/04-expiry-drilldown.png` |
+| 3. 点击到期柱子打开到期企业清单，续约意向 4 档 | `src/components/ExpiryChart.tsx` 每根柱子可点击 → `ExpiryDialog` 展示企业名称、面积、到期日、续约意向；面板顶部固定展示高 / 中 / 低 / 未知 4 档计数 | `npm run test:e2e`；录屏 `node scripts/record-ac3.mjs`（先 `npm run build`，本机需有 ffmpeg / ffprobe） | **真实操作录屏 `docs/recordings/3236-ac3-expiry-drilldown.webm`（13.2 秒，见下节「AC3 真实操作录屏」）**、`docs/checks/ac3-recording.log`、`docs/checks/ac3-recording.json`；原静态佐证 `docs/checks/ac3-expiry-drilldown.log`、`docs/screens/04-expiry-drilldown.png` |
 | 4. 未录入灰格、无签约数据空态、报错 3 种状态各有一帧画板 | `src/components/StateBoards.tsx` 四帧画板（灰格 / 空态 / 报错 / 加载）；主画板右上角状态切换可实时复现 | `npm run test:e2e` | `docs/checks/ac4-states.log`、`docs/screens/05-state-gray.png`、`06-state-empty.png`、`07-state-error.png`、`08-state-loading.png`、`09-state-boards.png` |
 
 ## 目录结构
@@ -65,9 +89,11 @@ src/
   styles.css              页面样式（热力色阶、图表、画板）
 tests/unit/               数据与口径单测（Vitest）
 scripts/verify.mjs        端到端点击 / 断言 / 截图（playwright-core）
+scripts/record-ac3.mjs    AC3 真实浏览器操作录屏（playwright-core recordVideo；ffprobe 实测、ffmpeg 抽帧）
 docs/
-  checks/                 每次运行生成的检查日志
-  screens/                端到端运行生成的截图
+  checks/                 每次运行生成的检查日志（含 ac3-recording.log 与同值 ac3-recording.json）
+  screens/                端到端运行生成的截图，及录屏抽帧 14-ac3-video-*.png
+  recordings/             AC3 真实操作录屏 3236-ac3-expiry-drilldown.webm
   interaction-spec.md     交互说明
 ```
 
